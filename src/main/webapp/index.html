@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #263445;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 5px #0001;
+        }
+
+        nav a {
+            color: #17365d;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .card h3 {
+            color: #17365d;
+        }
+
+        .status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Employee Management Portal</h1>
+    <p>Enterprise Workforce Management</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="health">System Status</a>
+</nav>
+
+<main>
+
+    <section class="welcome">
+        <h2>Welcome to Employee Portal</h2>
+
+        <p>
+            Manage employee information through a simple
+            and professional enterprise application.
+        </p>
+
+        <p class="status">
+            Application Status: Active
+        </p>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Employees</h3>
+            <p>Employee information management.</p>
+        </div>
+
+        <div class="card">
+            <h3>Departments</h3>
+            <p>Department management overview.</p>
+        </div>
+
+        <div class="card">
+            <h3>Reports</h3>
+            <p>Workforce reporting dashboard.</p>
+        </div>
+
+        <div class="card">
+            <h3>Deployment</h3>
+            <p>Jenkins automated deployment.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Employee Management Portal | DevOps Project
+</footer>
+
+</body>
+</html>
