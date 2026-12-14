@@ -1,0 +1,31 @@
+Build Executor Status
+0/1
+Agent Windows-Agent
+Edit description
+Mark this node temporarily offline
+Permanent Agent
+Run from agent command line: (Unix) 
+curl -sO http://192.168.1.7:8080/jnlpJars/agent.jar
+java -jar agent.jar -url http://192.168.1.7:8080/ -secret e209f9a9a48f028b05a2b86d88aac09400d36d57063598026c49ebf19a708c44 -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+Run from agent command line: (Windows) 
+curl.exe -sO http://192.168.1.7:8080/jnlpJars/agent.jar
+java -jar agent.jar -url http://192.168.1.7:8080/ -secret e209f9a9a48f028b05a2b86d88aac09400d36d57063598026c49ebf19a708c44 -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+Or run from agent command line, with the secret stored in a file: (Unix) 
+echo e209f9a9a48f028b05a2b86d88aac09400d36d57063598026c49ebf19a708c44 > secret-file
+curl -sO http://192.168.1.7:8080/jnlpJars/agent.jar
+java -jar agent.jar -url http://192.168.1.7:8080/ -secret @secret-file -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+Or run from agent command line, with the secret stored in a file: (Windows) 
+echo e209f9a9a48f028b05a2b86d88aac09400d36d57063598026c49ebf19a708c44> secret-file
+curl.exe -sO http://192.168.1.7:8080/jnlpJars/agent.jar
+java -jar agent.jar -url http://192.168.1.7:8080/ -secret @secret-file -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+If you prefer to use TCP instead of WebSockets, remove the -webSocket option. Run java -jar agent.jar -help for more.
+
+The TCP port is disabled so TCP agents may not be connected. You may still use WebSocket agents. Go to the security configuration screen and change it.
+
+Note: PowerShell users must use curl.exe instead of curl because curl is a default PowerShell cmdlet alias for Invoke-WebRequest.
+
+Monitoring Data
+Labels
+windows
+Projects tied to Windows-Agent
+None

@@ -1,0 +1,88 @@
+Understood! You want to completely remove OpenJDK 21, Maven and other packages installed inside Ubuntu WSL, because you want to use Windows 11 for your DevOps practice.
+
+You can do that without uninstalling Ubuntu itself.
+
+Step 1: Open Ubuntu WSL
+
+Run these commands:
+
+1. Remove OpenJDK 21
+
+bash
+
+sudo apt purge openjdk-21-jdk openjdk-21-jre openjdk-21-jdk-headless openjdk-21-jre-headless -y
+
+2. Remove Maven
+
+bash
+
+sudo apt purge maven -y
+
+3. Remove unused dependencies
+
+bash
+
+sudo apt autoremove --purge -y
+
+4. Clear downloaded package cache
+
+bash
+
+sudo apt clean
+
+Step 2: Remove JAVA_HOME configuration
+
+Run:
+
+bash
+
+nano ~/.bashrc
+
+Find and delete these lines if you added them:
+
+bash
+
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+export PATH=$JAVA_HOME/bin:$PATH
+
+Save:
+
+- Ctrl + O
+- Enter
+- Ctrl + X
+
+Apply:
+
+bash
+
+source ~/.bashrc
+
+Step 3: Verify removal
+
+Run:
+
+bash
+
+java --version
+
+bash
+
+mvn --version
+
+They should no longer be available, unless another installation exists.
+
+Step 4: Use Windows for your DevOps project
+
+Your final setup will be:
+
+Software | Location
+Java 21 Temurin | Windows 11
+Jenkins | Windows 11
+Git | Windows 11
+Maven | Windows 11
+Docker Desktop | Windows 11
+Tomcat | Docker container
+
+Important: These commands remove the named Java and Maven packages, not every package in Ubuntu.
+
+You can keep Ubuntu installed for future Linux practice. You do not need to delete WSL.

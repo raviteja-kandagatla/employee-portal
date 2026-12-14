@@ -1,0 +1,97 @@
+ipconfig
+
+http://192.168.1.7:8080/
+
+curl.exe -fLo agent.jar http://192.168.1.7:8080/jnlpJars/agent.jar
+
+java -jar agent.jar -url http://192.168.1.7:8080/ -secret YOUR_SECRET -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+
+
+curl.exe -I http://192.168.1.7:8080/login
+
+curl.exe -I http://192.168.1.7:8080/jnlpJars/agent.jar
+
+
+Microsoft Windows [Version 10.0.26300.10251]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ravit>curl.exe -sO http://0.0.0.0:8080/jnlpJars/agent.jar & java -jar agent.jar -url http://0.0.0.0:8080/ -secret e209f9a9a48f028b05a2b86d88aac09400d36d57063598026c49ebf19a708c44 -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+Error: Unable to access jarfile agent.jar
+
+C:\Users\ravit>curl.exe -fLo agent.jar http://192.168.1.100:8080/jnlpJars/agent.jar
+^C
+C:\Users\ravit>curl.exe -fLo agent.jar http://192.168.1.7:8080/jnlpJars/agent.jar
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100  1.35M 100  1.35M   0      0 44.65M      0                              0
+
+C:\Users\ravit>java -jar agent.jar -url http://192.168.1.7:8080/ -secret YOUR_SECRET -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+Dec 13, 2026 6:03:18 AM 
+
+
+
+
+C:\Users\ravit>curl.exe -I http://192.168.1.7:8080/login
+HTTP/1.1 200 OK
+Server: Jetty(12.1.14)
+Date: Sun, 13 Dec 2026 00:35:58 GMT
+X-Content-Type-Options: nosniff
+Reporting-Endpoints: content-security-policy: http://192.168.1.7:8080/content-security-policy-reporting-endpoint/na3eipxh4DX74XWH5TWGZ8Y9dTn1Puk0bF2PATv8bi0=:YW5vbnltb3Vz:aHVkc29uLm1vZGVsLkh1ZHNvbg==:bG9naW4=
+Content-Security-Policy-Report-Only: base-uri 'none'; default-src 'self'; form-action 'self'; frame-ancestors 'self'; img-src 'self' data:; script-src 'report-sample' 'self' usage.jenkins.io; style-src 'report-sample' 'self' 'unsafe-inline'; report-to content-security-policy; report-uri http://192.168.1.7:8080/content-security-policy-reporting-endpoint/na3eipxh4DX74XWH5TWGZ8Y9dTn1Puk0bF2PATv8bi0=:YW5vbnltb3Vz:aHVkc29uLm1vZGVsLkh1ZHNvbg==:bG9naW4=
+Content-Type: text/html;charset=utf-8
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Cache-Control: no-cache,no-store,must-revalidate
+X-Hudson: 1.395
+X-Jenkins: 2.580.3
+X-Jenkins-Session: 5115ef6e
+X-Frame-Options: sameorigin
+X-Instance-Identity: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvlxKnPJCSBAXAzQORi58l9fyC3pI9gI14E6wFnDOdCF8z+N/8/6HLvZNekRkfnhd0oMgMgl9a7wZWRsX7kk4qhmGNxb01QIoV/bzcoqABFx6Ph5Jw0wPKE9xEuUyqHPxDxo7RBcyGbOaiULlKbqFcYadKiRaU2SXcQBtpsL5HuHpKZJU6eAIshARU9bIH+MAzglrwlSdtaCyVKQxpQyTNsBK4KkIhrHOAAruWokBVT1TiMGwRS/IFQ2clbTHUVUtBlV6+l11Glg/QO8kRS7uLq7gPtdl6oP6vAK9HP93DO8c52jB5lBqHYJj045zFZ7mZDo4rcipPG5TjKUf98YRpwIDAQAB
+Set-Cookie: JSESSIONID.9c5a3282=node01ekee5x5oy8az1bcmlzwywro5p3.node0; Path=/; HttpOnly; SameSite=Lax
+Transfer-Encoding: chunked
+
+
+C:\Users\ravit>curl.exe -I http://192.168.1.7:8080/jnlpJars/agent.jar
+HTTP/1.1 200 OK
+Server: Jetty(12.1.14)
+Date: Sun, 13 Dec 2026 00:37:02 GMT
+X-Content-Type-Options: nosniff
+Reporting-Endpoints: content-security-policy: http://192.168.1.7:8080/content-security-policy-reporting-endpoint/oQXqTvtIwip5zcC4vxOtY_w22yNhvAQrvUdo1aMkC98=:YW5vbnltb3Vz::L2pubHBKYXJzL2FnZW50Lmphcg==
+Content-Security-Policy-Report-Only: base-uri 'none'; default-src 'self'; form-action 'self'; frame-ancestors 'self'; img-src 'self' data:; script-src 'report-sample' 'self' usage.jenkins.io; style-src 'report-sample' 'self' 'unsafe-inline'; report-to content-security-policy; report-uri http://192.168.1.7:8080/content-security-policy-reporting-endpoint/oQXqTvtIwip5zcC4vxOtY_w22yNhvAQrvUdo1aMkC98=:YW5vbnltb3Vz::L2pubHBKYXJzL2FnZW50Lmphcg==
+Content-Disposition: attachment; filename=agent.jar
+Last-Modified: Sat, 12 Dec 2026 13:33:38 GMT
+Expires: Sat, 12 Dec 2026 13:33:38 GMT
+Accept-Ranges: bytes
+Content-Type: application/java-archive
+Content-Length: 1418560
+
+
+
+C:\jenkins>curl.exe -fLo agent.jar http://192.168.1.7:8080/jnlpJars/agent.jar
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100  1.35M 100  1.35M   0      0 85.94M      0                              0
+
+
+C:\jenkins>curl.exe -sO http://192.168.1.7:8080/jnlpJars/agent.jar & java -jar agent.jar -url http://192.168.1.7:8080/ -secret e209f9a9a48f028b05a2b86d88aac09400d36d57063598026c49ebf19a708c44 -name "Windows-Agent" -webSocket -workDir "C:\jenkins"
+Dec 13, 2026 6:10:29 AM org.jenkinsci.remoting.engine.WorkDirManager initializeWorkDir
+INFO: Using C:\jenkins\remoting as a remoting work directory
+Dec 13, 2026 6:10:29 AM org.jenkinsci.remoting.engine.WorkDirManager setupLogging
+INFO: Both error and output logs will be printed to C:\jenkins\remoting
+Dec 13, 2026 6:10:29 AM hudson.remoting.Launcher createEngine
+INFO: Setting up agent: Windows-Agent
+Dec 13, 2026 6:10:29 AM hudson.remoting.Engine startEngine
+INFO: Using Remoting version: 3386.v353e57a_1b_ea_0
+Dec 13, 2026 6:10:29 AM org.jenkinsci.remoting.engine.WorkDirManager initializeWorkDir
+INFO: Using C:\jenkins\remoting as a remoting work directory
+Dec 13, 2026 6:10:29 AM hudson.remoting.Launcher$CuiListener status
+INFO: WebSocket connection open
+Dec 13, 2026 6:10:29 AM hudson.remoting.Launcher$CuiListener status
+INFO: Connected
+
+
+
+
+
+
+
+

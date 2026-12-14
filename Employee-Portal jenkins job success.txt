@@ -1,0 +1,150 @@
+Started by user ravik
+Obtained Jenkinsfile from git https://github.com/raviteja-kandagatla/employee-portal.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Still waiting to schedule task
+‘Windows-Agent’ is offline
+Running on Windows-Agent in C:\jenkins\workspace\Employee-Portal
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+using credential github-credentials
+Fetching changes from the remote Git repository
+ > git.exe rev-parse --resolve-git-dir C:\jenkins\workspace\Employee-Portal\.git # timeout=10
+ > git.exe config remote.origin.url https://github.com/raviteja-kandagatla/employee-portal.git # timeout=10
+Fetching upstream changes from https://github.com/raviteja-kandagatla/employee-portal.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.45.1.windows.1'
+using GIT_ASKPASS to set credentials GitHub PAT for Jenkins
+ > git.exe fetch --tags --force --progress -- https://github.com/raviteja-kandagatla/employee-portal.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 1869c7ff978c000a2ddfa0f9a0fbbe9086fa76bb (refs/remotes/origin/main)
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 1869c7ff978c000a2ddfa0f9a0fbbe9086fa76bb # timeout=10
+Commit message: "Update Jenkinsfile for Tomcat 8081 deploy and health check"
+ > git.exe rev-list --no-walk 631ebfef2121a3477836d8c6ab34810bb7699d31 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+using credential github-credentials
+Fetching changes from the remote Git repository
+ > git.exe rev-parse --resolve-git-dir C:\jenkins\workspace\Employee-Portal\.git # timeout=10
+ > git.exe config remote.origin.url https://github.com/raviteja-kandagatla/employee-portal.git # timeout=10
+Fetching upstream changes from https://github.com/raviteja-kandagatla/employee-portal.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.45.1.windows.1'
+using GIT_ASKPASS to set credentials GitHub PAT for Jenkins
+ > git.exe fetch --tags --force --progress -- https://github.com/raviteja-kandagatla/employee-portal.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 1869c7ff978c000a2ddfa0f9a0fbbe9086fa76bb (refs/remotes/origin/main)
+Commit message: "Update Jenkinsfile for Tomcat 8081 deploy and health check"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 1869c7ff978c000a2ddfa0f9a0fbbe9086fa76bb # timeout=10
+[Pipeline] { (Maven Build)
+[Pipeline] bat
+
+C:\jenkins\workspace\Employee-Portal>mvn clean package 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.company:employee-portal >---------------------
+[INFO] Building Employee Management Portal 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ employee-portal ---
+[INFO] Deleting C:\jenkins\workspace\Employee-Portal\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ employee-portal ---
+[INFO] skip non existing resourceDirectory C:\jenkins\workspace\Employee-Portal\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ employee-portal ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ employee-portal ---
+[INFO] skip non existing resourceDirectory C:\jenkins\workspace\Employee-Portal\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ employee-portal ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ employee-portal ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- war:3.4.0:war (default-war) @ employee-portal ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [employee-portal] in [C:\jenkins\workspace\Employee-Portal\target\employee-portal]
+[INFO] Processing war project
+[INFO] Copying webapp resources [C:\jenkins\workspace\Employee-Portal\src\main\webapp]
+[INFO] Building war: C:\jenkins\workspace\Employee-Portal\target\employee-portal.war
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.046 s
+[INFO] Finished at: 2026-12-14T09:13:51+05:30
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy to Tomcat)
+[Pipeline] bat
+
+C:\jenkins\workspace\Employee-Portal>if not exist "E:\Tomcat_Web_Server\apache-tomcat-10.1.63\webapps" exit /b 1 
+
+C:\jenkins\workspace\Employee-Portal>if not exist "target\employee-portal.war" exit /b 1 
+
+C:\jenkins\workspace\Employee-Portal>call "E:\Tomcat_Web_Server\apache-tomcat-10.1.63\bin\shutdown.bat" 
+Using CATALINA_BASE:   "E:\Tomcat_Web_Server\apache-tomcat-10.1.63"
+Using CATALINA_HOME:   "E:\Tomcat_Web_Server\apache-tomcat-10.1.63"
+Using CATALINA_TMPDIR: "E:\Tomcat_Web_Server\apache-tomcat-10.1.63\temp"
+Using JRE_HOME:        "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
+Using CLASSPATH:       "E:\Tomcat_Web_Server\apache-tomcat-10.1.63\bin\bootstrap.jar;E:\Tomcat_Web_Server\apache-tomcat-10.1.63\bin\tomcat-juli.jar"
+Using CATALINA_OPTS:   ""
+ERROR: Input redirection is not supported, exiting the process immediately.
+        1 file(s) copied.
+        1 file(s) copied.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Health Check)
+[Pipeline] powershell
+Health check passed: {"status":"UP","application":"Employee Portal"}
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deployment Status)
+[Pipeline] echo
+Employee Portal deployment completed.
+[Pipeline] echo
+Application: http://localhost:8081/employee-portal/
+[Pipeline] echo
+Health: http://localhost:8081/employee-portal/health
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+BUILD SUCCESS - DEPLOYMENT SUCCESS
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
