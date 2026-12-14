@@ -78,6 +78,11 @@ pipeline {
                 echo "Health: ${env.HEALTH_URL}"
             }
         }
+        stage('Complete Deployment') {
+            steps {
+                echo 'Pipeline finished cleanly.'
+            }
+        }
     }
 
     post {
